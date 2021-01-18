@@ -1,2 +1,2 @@
-# Mq Soa
+# M/Q Soa
 
