@@ -1,3 +1,3 @@
-# M/Q Soa
+# M/Q SOA
 
 Coordinates of molecules in the xyz directory
