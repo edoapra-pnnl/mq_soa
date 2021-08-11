@@ -38,7 +38,7 @@ def count_natoms(file):
             break
         count +=1
     f.close
-    print("Time elapsed to rline1: ", "%10.4f"% (time.time() - t0)) 
+#    print("Time elapsed to rline1: ", "%10.4f"% (time.time() - t0)) 
     return count
 
 def compute_enn(natoms, xyz_coordinates, atoms):
@@ -68,7 +68,7 @@ use_mdtraj=False
 t0= time.time()
 fo = open("tdump1.dat", "w")
 ferr = open("tdump1-err.dat", "w")
-print("Time elapsed to open files: ", "%10.4f"% (time.time() - t0)) 
+#print("Time elapsed to open files: ", "%10.4f"% (time.time() - t0)) 
 t0= time.time()
 filexyz = sys.argv[1]
 filepdb = 'hgag.pdb'
@@ -87,10 +87,10 @@ else:
     r_filexyz = open(filexyz, 'r')
     t0=time.time()
     content = r_filexyz.readlines()
-    print("Time elapsed to rline2: ", "%10.4f"% (time.time() - t0)) 
+#    print("Time elapsed to rline2: ", "%10.4f"% (time.time() - t0)) 
     r_filexyz.close
 print( ' nframes: ',nframes)
-print("Time elapsed to load xyz: ", "%10.4f"% (time.time() - t0)) 
+#print("Time elapsed to load xyz: ", "%10.4f"% (time.time() - t0)) 
 lenxyz=30
 nline=0
 t_loadxyz=0.
@@ -99,7 +99,7 @@ for i in nframes:
     try:
         #tp = t[-1::] # last frame
         t0= time.time()
-        print(' frame# ',i,' use_mdtraj ',use_mdtraj)
+#        print(' frame# ',i,' use_mdtraj ',use_mdtraj)
         if use_mdtraj:
             tp = t.slice(i)
             #print(tp)
@@ -126,7 +126,7 @@ for i in nframes:
 #            r_filexyz.close
         print( ' saved xyz')
         t_loadxyz += time.time() - t0
-        print("Time elapsed generating ftemp.xyz: ", "%10.4f"% (time.time() - t0)) 
+#        print("Time elapsed generating ftemp.xyz: ", "%10.4f"% (time.time() - t0)) 
         atoms, charge, xyz_coordinates = x2m.read_xyz_file('ftemp.xyz')
         natoms = len(atoms)
         print( ' natoms: ',natoms)
@@ -139,9 +139,10 @@ for i in nframes:
         allow_charged_fragments=True,
         embed_chiral=True,
         use_huckel=True)
-        print("Time elapsed xy2mol: ", "%10.4f"% (time.time() - t0)) 
+#        print("Time elapsed xy2mol: ", "%10.4f"% (time.time() - t0)) 
         t0= time.time()
     except:
+        ferr.write("Frame {0} has cannot be converted with    Huckel.\n".format(i))
 #        print(
 #            type(e).__name__,          # TypeError
 #            __file__,                  # /tmp/example.py
@@ -156,8 +157,8 @@ for i in nframes:
                              embed_chiral=True,
                              use_huckel=False)
         except:
-            ferr.write("Frame {0} has cannot be converted.\n".format(i))
-    print("Time elapsed xy2mol: ", "%10.4f"% (time.time() - t0)) 
+            ferr.write("Frame {0} has cannot be converted without Huckel.\n".format(i))
+#    print("Time elapsed xy2mol: ", "%10.4f"% (time.time() - t0)) 
     t0= time.time()
     try:
         for mol in mols:
