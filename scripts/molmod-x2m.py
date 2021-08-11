@@ -124,12 +124,12 @@ for i in nframes:
             w_filexyz.close
             count += natoms_in
 #            r_filexyz.close
-        print( ' saved xyz')
+#        print( ' saved xyz')
         t_loadxyz += time.time() - t0
 #        print("Time elapsed generating ftemp.xyz: ", "%10.4f"% (time.time() - t0)) 
         atoms, charge, xyz_coordinates = x2m.read_xyz_file('ftemp.xyz')
         natoms = len(atoms)
-        print( ' natoms: ',natoms)
+#        print( ' natoms: ',natoms)
 #        enn = compute_enn(natoms, xyz_coordinates, atoms)
 #        print (' repulsion Energy ',enn, ' a.u. ')   
         t0= time.time()
@@ -158,6 +158,8 @@ for i in nframes:
                              use_huckel=False)
         except:
             ferr.write("Frame {0} has cannot be converted without Huckel.\n".format(i))
+#null the rdkit mol object on failures            
+            mols=0
 #    print("Time elapsed xy2mol: ", "%10.4f"% (time.time() - t0)) 
     t0= time.time()
     try:
@@ -171,7 +173,6 @@ for i in nframes:
         print(smilestr)
         spl = re.split('\.', smilestr)
         fo.write("{0} {1} ".format(i,smilestr))
-        print(' frag ',i)
         fragcount = 0
 #        print("Time elapsed3: ", "%10.4f"% (time.time() - t0)) 
         t0= time.time()
@@ -179,6 +180,7 @@ for i in nframes:
             if spl[j] != "[H+]":
                 fragcount += 1
         fo.write("{0} ".format(fragcount))
+        print(' frame # ',i, ' fragcount = ', fragcount)
         for j in range(len(spl)):
             m = Chem.MolFromSmiles(spl[j])
             #print(ExactMolWt(m))
