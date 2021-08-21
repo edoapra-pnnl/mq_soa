@@ -133,16 +133,17 @@ for i in nframes:
 #        enn = compute_enn(natoms, xyz_coordinates, atoms)
 #        print (' repulsion Energy ',enn, ' a.u. ')   
         t0= time.time()
+        lhuckel=True
         mols=x2m.xyz2mol(atoms, xyz_coordinates,
         charge=1,
         use_graph=True,
         allow_charged_fragments=True,
         embed_chiral=True,
-        use_huckel=True)
+        use_huckel=lhuckel)
 #        print("Time elapsed xy2mol: ", "%10.4f"% (time.time() - t0)) 
         t0= time.time()
     except:
-        ferr.write("Frame {0} has cannot be converted with    Huckel.\n".format(i))
+        ferr.write("Frame {0} cannot be converted with Huckel={1}.\n".format(i,lhuckel ))
 #        print(
 #            type(e).__name__,          # TypeError
 #            __file__,                  # /tmp/example.py
@@ -150,14 +151,15 @@ for i in nframes:
 #        )
         print (' trying xyz2mol without huckel ')
         try:
+            lhuckel=False
             mols=x2m.xyz2mol(atoms, xyz_coordinates,
                              charge=1,
                              use_graph=True,
                              allow_charged_fragments=True,
                              embed_chiral=True,
-                             use_huckel=False)
+                             use_huckel=lhuckel)
         except:
-            ferr.write("Frame {0} has cannot be converted without Huckel.\n".format(i))
+            ferr.write("Frame {0} cannot be converted with Huckel={1}.\n".format(i,lhuckel))
 #null the rdkit mol object on failures            
             mols=0
 #    print("Time elapsed xy2mol: ", "%10.4f"% (time.time() - t0)) 
@@ -190,7 +192,7 @@ for i in nframes:
             #Draw.MolToFile(m, "ftest" + "-" + str(j) + ".png")
         fo.write("\n")
     except:
-        ferr.write("Frame {0} has cannot be converted.\n".format(i))
+        ferr.write("Frame {0} cannot be converted at all!!\n".format(i))
 #display('test-1.png')
 fo.close()
 print("Time elapsed10: ", "%10.4f"% (time.time() - t0)) 
